@@ -157,10 +157,9 @@ const WHATSAPP = "22870357224";
 // PDF de plus de 25 Mo : compresser avant envoi. Envoyer les fichiers groupés pour limiter les builds.
 const DEPOT = "sciences131-max/scienceplus-";
 
-const LIENS = {
-  "Anatomie et morphologie|Cours": [["Cours, atlas des schémas et corrigés (Ls3-Ls4)", "ANATOMIE_Ls3-Ls4.pdf"]],
-  "Anatomie et morphologie|Annales/QCM": [["Exercices et QCM corrigés", "ANATOMIE_Ls3-Ls4.pdf"]]
-};
+// Les documents placés à côté de index.html sont aussi classés d’après les mots de leur nom
+// (matière, année, TD, QCM). Sans année dans le nom : 2e année.
+const LIENS = {};
 
 // Empreintes des accès personnels (ouvrir le site avec #codes à la fin de l’adresse pour en créer)
 const ACCES = [];
@@ -180,7 +179,7 @@ const BANNIERES = {
 
 const MATIERES = {
   1: ["Anatomie","Biochimie","Biophysique","Biologie cellulaire","Embryologie","Génétique","Histologie","Physiologie","Botanique"],
-  2: ["Anatomie et morphologie","Pharmacologie générale","Sémiologie","Microbiologie","Immunologie","Parasitologie","Hématologie","Physiologie des systèmes","Biochimie métabolique"],
+  2: ["Anatomie et morphologie","Pharmacologie générale","Sémiologie","Microbiologie","Immunologie","Parasitologie","Hématologie","Physiologie","Biochimie métabolique"],
   3: ["Pharmacologie clinique"]
 };
 
@@ -253,20 +252,33 @@ function lire(nom){
     titre: (p[i+2] || "Cours") + (p[i+3] && Number(p[i+3]) ? " " + Number(p[i+3]) : ""),
     url: "docs/" + encodeURIComponent(nom)};
 }
+function lireLibre(nom){
+  if(!/\.(pdf|docx?|pptx?)$/i.test(nom)) return null;
+  const t = norm(nom);
+  const n = /1\s*e?re/.test(t) ? 1 : /[345]\s*e(me)?[\s_]*annee/.test(t) ? 3 : 2;
+  const base = ["Anatomie","Physiologie","Biochimie","Biophysique","Biologie cellulaire","Embryologie","Génétique","Histologie","Botanique","Sémiologie","Microbiologie","Immunologie","Parasitologie","Hématologie","Pharmacologie"].find(m => cle(t).includes(cle(m)));
+  if(!base) return null;
+  const matiere = MATIERES[n].find(m => m === base) || MATIERES[n].find(m => m.startsWith(base + " ")) || base;
+  if(!MATIERES[n].includes(matiere)) MATIERES[n].push(matiere);
+  return {n, matiere, verrou: /locked|corrige|prive/.test(t), pays:"",
+    type: /qcm|annale/.test(t) ? "Annales/QCM" : /(^|[^a-z])td|fiche/.test(t) ? "TD" : "Cours", ordre:99,
+    titre: nom.replace(/\.[^.]+$/, "").replace(/_+/g, " ").replace(/\s+/g, " "),
+    url: encodeURIComponent(nom)};
+}
+async function lister(dossier){
+  const r = await fetch("https://api.github.com/repos/" + DEPOT + "/contents/" + dossier);
+  return r.ok ? (await r.json()).filter(f => f.type === "file").map(f => f.name) : [];
+}
 async function charger(){
-  let noms = [];
-  try{
-    const c = JSON.parse(sessionStorage.getItem("docs") || "null");
-    if(c && Date.now() - c.t < 600000) noms = c.noms;
-    else{
-      const r = await fetch("https://api.github.com/repos/" + DEPOT + "/contents/docs");
-      if(r.ok){
-        noms = (await r.json()).filter(f => f.type === "file").map(f => f.name);
-        sessionStorage.setItem("docs", JSON.stringify({t:Date.now(), noms}));
-      }
-    }
-  }catch(e){}
-  AUTO = noms.map(lire).filter(Boolean).sort((a,b) => a.ordre - b.ordre || a.url.localeCompare(b.url));
+  let c = null;
+  try{ c = JSON.parse(sessionStorage.getItem("fichiers") || "null"); }catch(e){}
+  if(!c || Date.now() - c.t > 300000){
+    try{
+      c = {t:Date.now(), racine: await lister(""), docs: await lister("docs")};
+      sessionStorage.setItem("fichiers", JSON.stringify(c));
+    }catch(e){}
+  }
+  if(c && c.racine) AUTO = [...c.docs.map(lire), ...c.racine.map(lireLibre)].filter(Boolean).sort((x,y) => x.ordre - y.ordre || x.titre.localeCompare(y.titre));
   afficher();
 }
 
