@@ -5,262 +5,290 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sciences Plus : cours, TD et documents de médecine</title>
 <style>
-:root{
-  --ink:#142033;
-  --muted:#526071;
-  --bg:#f7f4ef;
-  --paper:#ffffff;
-  --sand:#ece6dc;
-  --line:#dfd7ca;
-  --accent:#c85a32;
-  --accent-deep:#9f4221;
-  --teal:#184e59;
-  --wa:#0b6b3a;
-}
+:root{--n:#3a1f14;--t:#b8420c;--c:#ffe3a3;--bg:#fffaf2;--i:#2b1d16;--l:#ecdcc6}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{
-  font:16px/1.58 "Inter",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
-  background:var(--bg);
-  color:var(--ink);
-}
-a{color:var(--teal)}
-img{display:block;max-width:100%}
-
-header{
-  position:sticky;top:0;z-index:20;
-  background:rgba(255,255,255,.94);
-  backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
-  padding:12px 5%;
-  display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;
-}
-.logo{
-  display:flex;gap:10px;align-items:center;
-  font-weight:800;font-size:1.2rem;color:var(--ink);text-decoration:none;
-}
-.logo-mark{
-  width:38px;height:38px;border-radius:10px;
-  background:var(--ink);color:#fff;
-  display:grid;place-items:center;font-weight:800;letter-spacing:-.04em;
-}
-nav{display:flex;gap:18px;overflow-x:auto;white-space:nowrap}
-nav a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:600}
-nav a:hover{color:var(--ink)}
-
-section,footer{padding:44px 5%;max-width:1180px;margin:auto}
-h1{
-  font-size:clamp(2.1rem,5vw,3.45rem);
-  line-height:1.06;letter-spacing:-.035em;color:var(--ink);
-}
-h2{font-size:clamp(1.35rem,2.5vw,1.8rem);letter-spacing:-.02em;color:var(--ink);margin-bottom:14px}
-p{color:var(--muted);max-width:62ch}
-
-button,.btn,input,select{
-  font:inherit;border-radius:10px;padding:10px 15px;
-  border:1px solid var(--line);background:var(--paper);color:var(--ink);
-}
-button,.btn{
-  cursor:pointer;text-decoration:none;display:inline-flex;gap:8px;align-items:center;
-  font-weight:600;transition:transform .15s ease,background .15s ease,border-color .15s ease;
-}
-button:hover,.btn:hover{border-color:var(--ink)}
-.p,[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.warm{background:var(--accent);border-color:var(--accent);color:#fff}
-.warm:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
-.wa{background:var(--wa);border-color:var(--wa);color:#fff}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
-
-#welcome{
-  background:#efe7d8;border-bottom:1px solid var(--line);
-  padding:12px 5%;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
-}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{font:16px/1.55 Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--i)}
+a{color:var(--t)}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--l);padding:10px 5%;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.logo{display:flex;gap:8px;align-items:center;font-weight:800;font-size:1.25rem;color:var(--n);text-decoration:none}
+nav{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;max-width:100%;order:3;width:100%}
+nav a{color:var(--n);text-decoration:none;font-size:.9rem}
+section,footer{padding:48px 5%;max-width:1150px;margin:auto}
+h1{font-size:clamp(2rem,6vw,3.7rem);line-height:1.08;letter-spacing:-.03em;color:var(--n)}
+h2{color:var(--n);margin-bottom:16px}
+p{max-width:65ch}
+button,.btn,input,select{font:inherit;border-radius:8px;padding:9px 14px;border:1px solid var(--l);background:#fff;color:var(--i)}
+button,.btn{cursor:pointer;text-decoration:none;display:inline-flex;gap:8px;align-items:center;font-weight:600}
+.p,[aria-pressed=true]{background:var(--n);border-color:var(--n);color:#fff}
+.wa{background:#0b6b3a;border-color:#0b6b3a;color:#fff}
+:focus-visible{outline:3px solid #0aa;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.hero{display:grid;grid-template-columns:2fr 1fr;gap:24px;align-items:center}
+#helix{width:100%;max-height:340px}
+#helix path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#welcome{background:var(--c);padding:12px 5%;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 [hidden]{display:none!important}
-
-/* Hero éditorial avec photo réelle */
-.hero{
-  display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center;
-  padding-top:36px;
-}
-.eyebrow{
-  display:inline-block;font-size:.82rem;font-weight:700;text-transform:uppercase;
-  letter-spacing:.08em;color:var(--accent-deep);background:#fbe9e2;
-  padding:5px 11px;border-radius:999px;margin-bottom:14px;
-}
-.hero-media{
-  position:relative;border-radius:20px;overflow:hidden;
-  border:1px solid var(--line);box-shadow:0 18px 40px rgba(20,32,51,.09);
-  aspect-ratio:4/3;background:linear-gradient(135deg,#22384d,#184e59);
-}
-.hero-media img{width:100%;height:100%;object-fit:cover}
-.hero-caption{
-  position:absolute;left:14px;right:14px;bottom:14px;
-  background:rgba(20,32,51,.82);backdrop-filter:blur(6px);
-  color:#fff;padding:11px 14px;border-radius:12px;font-size:.88rem;
-}
-
-/* Catalogue & cartes photo */
-.toolbar{
-  display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
-  background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;
-  margin-bottom:20px;
-}
-.search-wrap{flex:1 1 260px}
-.search-wrap input{width:100%;background:var(--bg)}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr));gap:18px;align-items:start}
-.mat-card,.cap{
-  background:var(--paper);border:1px solid var(--line);border-radius:16px;
-  overflow:hidden;box-shadow:0 6px 20px rgba(20,32,51,.04);
-}
-.thumb{
-  position:relative;height:152px;background:linear-gradient(135deg,#263b52,#3c6e71);
-  overflow:hidden;
-}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.badge{
-  position:absolute;top:10px;left:10px;
-  background:rgba(255,255,255,.92);color:var(--ink);
-  font-size:.76rem;font-weight:700;padding:4px 9px;border-radius:999px;
-}
-.card-body{padding:14px 16px 16px}
-details{margin-top:4px}
-summary{
-  list-style:none;cursor:pointer;font-weight:800;font-size:1.05rem;color:var(--ink);
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.2rem;color:var(--accent)}
-details[open] summary::after{content:"−"}
-.sub{font-size:.86rem;color:var(--muted);margin-top:4px}
-.doc{border-top:1px solid var(--line);padding:10px 0;margin-top:10px}
-.doc button,.doc .btn{font-size:.82rem;padding:6px 10px}
-
-/* Capsules vidéo avec miniature photo */
-.play-overlay{
-  position:absolute;inset:0;display:grid;place-items:center;
-  background:linear-gradient(to top,rgba(20,32,51,.55),rgba(20,32,51,.12));
-}
-.play-pill{
-  width:48px;height:48px;border-radius:50%;
-  background:rgba(255,255,255,.94);color:var(--ink);
-  display:grid;place-items:center;font-weight:800;font-size:1.05rem;
-  box-shadow:0 8px 20px rgba(0,0,0,.22);
-}
-
-/* Bloc accompagnement éditorial */
-.promo{
-  background:var(--ink);color:#fff;border-radius:22px;padding:34px;
-  display:grid;grid-template-columns:1.4fr auto;gap:24px;align-items:center;
-}
-.promo h2{color:#fff;margin-bottom:8px}
-.promo p{color:#d8e1ea}
-
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
-
-dialog{border:1px solid var(--line);border-radius:18px;padding:24px;width:min(450px,92vw);margin:auto;background:var(--paper)}
-dialog::backdrop{background:rgba(20,32,51,.62);backdrop-filter:blur(3px)}
-label{display:block;margin-top:12px;font-weight:600;font-size:.92rem}
-dialog input,dialog select{width:100%;margin-top:4px}
-
-@media(max-width:820px){
-  .hero,.promo{grid-template-columns:1fr}
-}
-@media(prefers-reduced-motion:reduce){
-  *{transition:none!important;scroll-behavior:auto!important}
-}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
+details,.cap{background:#fff;border:1px solid var(--l);border-radius:10px;padding:14px}
+details{border-left:4px solid var(--t)}
+summary{cursor:pointer;font-weight:700;color:var(--n)}
+.doc{border-top:1px solid var(--l);padding:10px 0;margin-top:10px}
+.doc button,.doc .btn{font-size:.82rem;padding:5px 9px}
+.cap svg{width:100%;background:var(--n);border-radius:6px;margin-bottom:8px}
+.promo{background:var(--n);color:#fff;border-radius:14px;padding:28px}
+.promo h2{color:#fff}
+dialog{border:0;border-radius:14px;padding:22px;width:min(440px,92vw);margin:auto}
+dialog::backdrop{background:#0b2a5bcc}
+label{display:block;margin-top:10px;font-weight:600}
+dialog input,dialog select{width:100%}
+@media(max-width:700px){.hero{grid-template-columns:1fr}#helix{max-height:180px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;scroll-behavior:auto!important}}
+.photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.cap .photo{aspect-ratio:16/9;margin-bottom:8px}
+header{background:#fff1dc}
+.p,[aria-pressed=true]{background:#c2470f;border-color:#c2470f;color:#fff}
+.hero{background:linear-gradient(135deg,#ffe3a3,#ffd0b5);border-radius:18px;margin-top:16px;width:92%}
+#list details{border-left:0;border-top:6px solid #c2470f}
+#list details:nth-of-type(4n+2){border-top-color:#1f7a4d;background:#eefaf2}
+#list details:nth-of-type(4n+3){border-top-color:#6b46b5;background:#f4efff}
+#list details:nth-of-type(4n){border-top-color:#d99a00;background:#fff7d9}
+#list details:nth-of-type(4n+1){background:#fff0e8}
+.cap{background:#fff1dc}.cap svg{background:#1f6b48;stroke:#ffe3a3}
+.cap:nth-child(2) svg{background:#5b3a9e}.cap:nth-child(3) svg{background:#a33b0b}
+footer{max-width:none;background:#3a1f14;color:#fff1dc}
 </style>
 </head>
 <body>
 <header>
-  <a class="logo" href="#top">
-    <span class="logo-mark" aria-hidden="true">SP</span>
-    <span>Sciences Plus</span>
-  </a>
-  <nav aria-label="Navigation principale">
-    <a href="#catalogue" data-n="1">1re année</a>
-    <a href="#catalogue" data-n="2">2e année</a>
-    <a href="#catalogue" data-n="3">3e à 5e année</a>
-    <a href="#capsules">Capsules</a>
-    <a href="#accompagnement">Accompagnement</a>
-  </nav>
-  <button id="profil" class="p">S’inscrire / Université</button>
+<a class="logo" href="#top">
+<svg width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11" fill="#0b2a5b"/><circle cx="24" cy="24" r="17" stroke="#6fd9dc" stroke-width="1.5"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6" stroke="#6fd9dc" stroke-width="1.5"/><path d="M18 12c0 8 12 8 12 12s-12 4-12 12M30 12c0 8-12 8-12 12s12 4 12 12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M20 16h8M20 32h8" stroke="#6fd9dc" stroke-width="2"/></svg>
+Sciences Plus</a>
+<button id="profil">Changer d’université / S’inscrire</button>
+<nav aria-label="Navigation principale"><a href="#catalogue" data-n="1">1re année</a><a href="#catalogue" data-n="2">2e année</a><a href="#catalogue" data-n="3">3e à 5e année</a><a href="#catalogue">Documents</a><a href="#accompagnement">Accompagnement</a></nav>
 </header>
-
-<div id="welcome" hidden>
-  <strong id="hello"></strong>
-  <a class="btn wa" id="confirm" target="_blank" rel="noopener">Confirmer sur WhatsApp (70 35 72 24)</a>
+<div id="welcome" hidden><strong id="hello"></strong><a class="btn wa" id="confirm" target="_blank" rel="noopener">Confirmer sur WhatsApp (70 35 72 24)</a></div><main id="top">
+<section class="hero">
+<div>
+<h1>La médecine, matière par matière.</h1>
+<p>Cours, fiches de TD, annales et QCM classés par année, avec un accompagnement rapproché sur WhatsApp.</p>
+<div class="row"><a class="btn p" href="#catalogue" data-n="1">Ouvrir la 1re année</a><a class="btn" href="#catalogue" data-n="2">Ouvrir la 2e année</a></div>
 </div>
+<svg id="helix" viewBox="0 0 200 320" fill="none" role="img" aria-label="Double hélice"></svg>
+</section>
 
-<main id="top">
-  <section class="hero">
-    <div>
-      <span class="eyebrow">Ressources universitaires &amp; TD</span>
-      <h1>La médecine, matière par matière.</h1>
-      <p>Cours structurés, fiches de TD, annales et QCM classés par année, avec un accompagnement humain sur WhatsApp.</p>
-      <div class="row">
-        <a class="btn warm" href="#catalogue" data-n="1">Ouvrir la 1re année</a>
-        <a class="btn" href="#catalogue" data-n="2">Ouvrir la 2e année</a>
-      </div>
-    </div>
-    <figure class="hero-media">
-      <img
-        src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80"
-        alt="Étudiants en médecine travaillant ensemble sur des notes cliniques"
-        onerror="this.style.display='none'">
-      <figcaption class="hero-caption">Révisions guidées, cas cliniques et fiches de synthèse par promotion.</figcaption>
-    </figure>
-  </section>
+<section id="catalogue">
+<h2>Matières et documents</h2>
+<div class="row" id="levels"></div>
+<input id="q" type="search" placeholder="Rechercher : anatomie, QCM…" aria-label="Rechercher une matière ou un document" style="width:100%">
+<div class="row" id="types"></div>
+<div class="grid" id="list"></div>
+<p id="msg" role="status"></p>
+</section>
 
-  <section id="catalogue">
-    <h2>Matières et documents</h2>
-    <div class="toolbar">
-      <div class="row" id="levels" style="margin:0"></div>
-      <div class="search-wrap">
-        <input id="q" type="search" placeholder="Rechercher : anatomie, QCM, physiologie…" aria-label="Rechercher une matière ou un document">
-      </div>
-      <div class="row" id="types" style="margin:0"></div>
-    </div>
-    <div class="grid" id="list"></div>
-    <p id="msg" role="status" style="margin-top:14px"></p>
-  </section>
+<section>
+<h2>Capsules et aperçus vidéo</h2>
+<div class="grid" id="caps"></div>
+</section>
 
-  <section id="capsules">
-    <h2>Capsules et aperçus vidéo</h2>
-    <div class="grid" id="caps"></div>
-  </section>
-
-  <section id="accompagnement">
-    <div class="promo">
-      <div>
-        <h2>Un accompagnement plus proche</h2>
-        <p>Posez vos questions, renseignez-vous sur les cours et les TD, et organisez vos révisions avec l’équipe Sciences Plus.</p>
-      </div>
-      <a class="btn wa" id="promoWa" target="_blank" rel="noopener">WhatsApp : 70 35 72 24</a>
-    </div>
-  </section>
+<section id="accompagnement">
+<div class="promo">
+<h2>Un accompagnement plus proche</h2>
+<p>Posez vos questions, renseignez-vous sur les cours et les TD, et organisez vos révisions avec nous.</p>
+<div class="row"><a class="btn wa" id="promoWa" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.5z"/><path d="M8.5 8c0 4 3.5 7.5 7.5 7.500l1-2-2.500-1-1 1c-1.500-.5-2.500-1.500-3-3l1-1-1-2.500z"/></svg>WhatsApp : 70 35 72 24</a></div>
+</div>
+</section>
 </main>
 
-<footer>
-  <p>Sciences Plus propose des ressources de révision qui complètent les enseignements officiels de votre faculté. Elles ne constituent pas un avis médical. Le catalogue est conçu pour évoluer jusqu’à la 5e année.</p>
-</footer>
+<footer><p>Sciences Plus propose des ressources de révision qui complètent les enseignements officiels de votre faculté. Elles ne constituent pas un avis médical. Le catalogue est conçu pour évoluer jusqu’à la 5e année.</p><p><small>Photos : Lisa Marie Theck, CDC, Joshua Chehov et Anirudh, via Unsplash.</small></p></footer>
 
 <dialog id="modal" aria-labelledby="mt">
-  <form id="form">
-    <h2 id="mt">Inscription à Sciences Plus</h2>
-    <p><small>Ces informations restent enregistrées dans votre navigateur.</small></p>
-    <label for="nom">Prénom et nom (facultatif)</label><input id="nom" autocomplete="name">
-    <label for="niv">Niveau</label>
-    <select id="niv">
-      <option value="1">1re année</option>
-      <option value="2">2e année</option>
-      <option value="3">3e à 5e année</option>
-    </select>
-    <label for="pays">Pays</label><select id="pays" required></select>
-    <label for="univ">Université</label><select id="univ" required></select>
-    <div class="row">
-      <button class="warm">Enregistrer mon profil</button>
-      <button type="button" id="skip">Explorer en aperçu</button>
-    </div>
-  
+<form id="form">
+<h2 id="mt">Inscription à Sciences Plus</h2>
+<p><small>Ces informations restent dans votre navigateur.</small></p>
+<label for="nom">Prénom et nom (facultatif)</label><input id="nom" autocomplete="name">
+<label for="niv">Niveau</label><select id="niv"><option value="1">1re année</option><option value="2">2e année</option><option value="3">3e à 5e année</option></select>
+<label for="pays">Pays</label><select id="pays" required></select>
+<label for="univ">Université</label><select id="univ" required></select>
+<div class="row"><button class="p">Enregistrer mon profil</button><button type="button" id="skip">Explorer en aperçu</button></div>
+</form>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+/* ===== CONFIGURATION : modifiez cette partie ===== */
+const WHATSAPP = "22870357224";
+
+// Ajoutez vos liens : "Matière|Type": [["Titre", "https://..."]]
+// Types : Cours, TD, Annales/QCM
+const LIENS = {
+  "Anatomie et morphologie|Cours": [["Cours, atlas des schémas et corrigés (Ls3-Ls4)", "anatomie-ls3-ls4.pdf"]],
+  "Anatomie et morphologie|Annales/QCM": [["Exercices et QCM corrigés (dans le même PDF)", "anatomie-ls3-ls4.pdf"]],
+  // "Anatomie|Cours": [["Ostéologie du membre supérieur", "https://drive.google.com/..."]],
+};
+
+const MATIERES = {
+  1: ["Anatomie","Biochimie","Biophysique","Biologie cellulaire","Embryologie","Génétique","Histologie","Physiologie","Botanique"],
+  2: ["Anatomie et morphologie","Pharmacologie générale","Sémiologie","Microbiologie","Immunologie","Parasitologie","Hématologie","Physiologie des systèmes","Biochimie métabolique"],
+  3: ["Pharmacologie clinique"]
+};
+
+const UNIVERSITES = {
+  "Togo": ["Université de Lomé (FSS)","Université de Kara (FSS)"],
+  "Sénégal": ["Université Cheikh Anta Diop (UCAD)"],
+  "Côte d’Ivoire": ["Université Félix-Houphouët-Boigny"],
+  "Bénin": ["Université d’Abomey-Calavi (UAC)"],
+  "Burkina Faso": ["Université Joseph Ki-Zerbo"],
+  "Niger": ["Université Abdou Moumouni"],
+  "Mali": ["Université de Bamako / USTTB"],
+  "Ghana": ["University of Ghana"],
+  "France": ["Université Paris Cité","Sorbonne Université","Université Paris-Saclay","Université Claude Bernard Lyon 1","Université de Bordeaux","Université de Strasbourg","Aix-Marseille Université"]
+};
+
+// Ajoutez l’adresse de la vidéo (YouTube, Drive…) entre les guillemets
+const CAPSULES = [
+  ["Histologie : le tissu du foie", "", '<ellipse cx="160" cy="90" rx="120" ry="65"/><circle cx="130" cy="85" r="28"/><ellipse cx="215" cy="100" rx="28" ry="13"/>'],
+  ["Le tracé ECG : ondes P, QRS et T", "", '<path d="M20 100H70Q85 70 100 100H130L140 112L155 25L170 135L180 100H215Q240 55 265 100H300"/>'],
+  ["La double hélice de l’ADN", "", '<path d="M20 90Q65 10 110 90T200 90T290 90M20 90Q65 170 110 90T200 90T290 90M65 52V128M155 52V128M245 52V128"/>']
+];
+// Photos Unsplash. Pour les vôtres, remplacez une adresse par "images/nom.jpg"
+const PHOTO_ACCUEIL = "https://images.unsplash.com/photo-1761234852472-85aeea9c3eac?fm=jpg&q=70&w=800&auto=format&fit=crop";
+const PHOTOS_CAPSULES = [
+  "https://images.unsplash.com/photo-1778612506418-d33b3ad1f03b?fm=jpg&q=70&w=800&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1682706841281-f723c5bfcd83?fm=jpg&q=70&w=800&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1633167606207-d840b5070fc2?fm=jpg&q=70&w=800&auto=format&fit=crop"
+];/* ===== FIN DE LA CONFIGURATION ===== */
+
+const $ = s => document.querySelector(s);
+const wa = t => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
+const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const NOMS = {1:"1re année",2:"2e année",3:"3e à 5e année"};
+let niveau = 1, type = "Tous";
+
+function el(tag, text, cls){
+  const e = document.createElement(tag);
+  if(text) e.textContent = text;
+  if(cls) e.className = cls;
+  return e;
+}
+function bouton(text, action, pressed){
+  const b = el("button", text);
+  b.type = "button";
+  b.onclick = action;
+  if(pressed !== undefined) b.setAttribute("aria-pressed", pressed);
+  return b;
+}
+async function copier(url){
+  try{ await navigator.clipboard.writeText(url); $("#msg").textContent = "Lien copié."; }
+  catch(e){ $("#msg").textContent = "Copie impossible. Voici le lien : " + url; }
+}
+
+function afficher(){
+  $("#levels").replaceChildren(...[1,2,3].map(n => bouton(NOMS[n], () => choisir(n), n === niveau)));
+  $("#types").replaceChildren(...["Tous","Cours","TD","Annales/QCM"].map(t => bouton(t, () => { type = t; afficher(); }, t === type)));
+  $("#msg").textContent = "";
+  const list = $("#list"), q = norm($("#q").value.trim());
+  list.replaceChildren();
+  MATIERES[niveau].forEach(m => {
+    const d = el("details"); d.append(el("summary", m));
+    let n = 0;
+    ["Cours","TD","Annales/QCM"].filter(t => type === "Tous" || t === type).forEach(t => {
+      (LIENS[m + "|" + t] || [[t === "TD" ? "Fiches de TD" : t, ""]]).forEach(([titre, url]) => {
+        if(!norm(m + " " + titre + " " + t).includes(q)) return;
+        n++;
+        const doc = el("div", "", "doc"), row = el("div", "", "row");
+        doc.append(el("strong", titre), el("div", t + (url ? ", disponible" : ", bientôt disponible")), row);
+        if(url){
+          const a = el("a","Ouvrir le document","btn p");
+          a.href = url; a.target = "_blank"; a.rel = "noopener";
+          row.append(a, bouton("Copier le lien", () => copier(a.href)));
+        }
+        const s = el("a","Signaler un document","btn");
+        s.href = wa("Bonjour, je signale un document : " + m + ", " + titre + " (" + NOMS[niveau] + ").");
+        s.target = "_blank"; s.rel = "noopener";
+        row.append(s); d.append(doc);
+      });
+    });
+    if(n){ d.open = q !== ""; list.append(d); }
+  });
+  if(!list.children.length) list.append(el("p","Aucun résultat. Essayez un autre mot-clé ou changez d’année."));
+  if(niveau === 3) list.prepend(el("p","Extension 3e à 5e année : en préparation. L’architecture est prête à accueillir les matières."));
+}
+function choisir(n){
+  niveau = n; afficher();
+  if(window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches) gsap.from("#list",{opacity:0,y:12,duration:.35});
+}
+
+CAPSULES.forEach(([titre, url, dessin]) => {
+  const c = el("article","","cap");
+  c.innerHTML = '<svg viewBox="0 0 320 180" fill="none" stroke="#8ce6e8" stroke-width="3" aria-hidden="true">' + dessin + '</svg>';
+  c.append(el("h3", titre));
+  if(url){ const a = el("a","Voir la capsule","btn"); a.href = url; a.target = "_blank"; a.rel = "noopener"; c.append(a); }
+  else c.append(el("p","Schéma d’aperçu. Vidéo bientôt disponible."));
+  $("#caps").append(c);
+});
+
+let h = "", a = "M", b = "M";
+for(let y = 10; y <= 310; y += 6){
+  const x = 65 * Math.sin(y / 32);
+  a += (100 + x) + " " + y + " ";
+  b += (100 - x) + " " + y + " ";
+  if((y - 10) % 24 === 0) h += '<path pathLength="1" stroke="#9bb3cc" stroke-width="3" d="M' + (100+x) + ' ' + y + 'H' + (100-x) + '"/>';
+}
+$("#helix").innerHTML = h + '<path pathLength="1" stroke="#0b2a5b" stroke-width="6" d="' + a + '"/><path pathLength="1" stroke="#00737f" stroke-width="6" d="' + b + '"/>';
+
+// Le dessin reste affiché tant que la photo est absente
+function photo(src, dessin, alt){
+  const img = new Image();
+  img.onload = () => { img.className = "photo"; img.alt = alt; dessin.replaceWith(img); };
+  img.src = src;
+}
+photo(PHOTO_ACCUEIL, $("#helix"), "Soignante avec un stéthoscope");
+document.querySelectorAll(".cap").forEach((c, i) => photo(PHOTOS_CAPSULES[i], c.querySelector("svg"), CAPSULES[i][0]));
+
+function villes(){
+  const u = UNIVERSITES[$("#pays").value] || [];
+  $("#univ").replaceChildren(new Option("Choisir une université",""), ...u.map(x => new Option(x)));
+}
+$("#pays").append(new Option("Choisir un pays",""), ...Object.keys(UNIVERSITES).map(x => new Option(x)));
+$("#pays").onchange = villes; villes();
+
+function bienvenue(p){
+  niveau = Number(p.niv) || 1;
+  const univ = p.univ.replace(" (FSS)","");
+  $("#hello").textContent = "Bienvenue" + (p.nom ? " " + p.nom : "") + " — " + univ + " · " + NOMS[niveau];
+  $("#confirm").href = wa("Bonjour Sciences Plus, je confirme mon inscription.\nNom : " + (p.nom || "non précisé") + "\nNiveau : " + NOMS[niveau] + "\nPays : " + p.pays + "\nUniversité : " + p.univ);
+  $("#welcome").hidden = false;
+  afficher();
+}
+$("#form").onsubmit = e => {
+  e.preventDefault();
+  const p = {nom:$("#nom").value.trim(), niv:$("#niv").value, pays:$("#pays").value, univ:$("#univ").value};
+  try{ localStorage.setItem("sciencesPlus", JSON.stringify(p)); }catch(err){}
+  bienvenue(p); $("#modal").close();
+};
+$("#profil").onclick = () => $("#modal").showModal();
+$("#skip").onclick = () => $("#modal").close();
+$("#q").oninput = afficher;
+document.querySelectorAll("[data-n]").forEach(x => x.addEventListener("click", () => choisir(Number(x.dataset.n))));
+$("#promoWa").href = wa("Bonjour Sciences Plus, je souhaite des informations sur l’accompagnement et les cours.");
+
+afficher();
+let profil = null;
+try{ profil = JSON.parse(localStorage.getItem("sciencesPlus")); }catch(err){}
+if(profil && profil.univ){
+  $("#nom").value = profil.nom; $("#niv").value = profil.niv; $("#pays").value = profil.pays;
+  villes(); $("#univ").value = profil.univ; bienvenue(profil);
+} else $("#modal").showModal();
+
+// Sans GSAP (CDN bloqué), tout le contenu reste visible
+if(window.gsap && window.IntersectionObserver && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if(e.isIntersecting){ gsap.from(e.target,{y:24,duration:.6}); io.unobserve(e.target); }
+  }));
+  document.querySelectorAll("main section:not(.hero)").forEach(s => io.observe(s));
+}
+</script>
+</body>
+</html>
