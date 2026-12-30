@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sciences Plus : cours, TD et documents de médecine</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap">
 <style>
 :root{--n:#3a1f14;--t:#b8420c;--c:#ffe3a3;--bg:#fffaf2;--i:#2b1d16;--l:#ecdcc6}
 *{box-sizing:border-box;margin:0}
@@ -58,9 +60,21 @@ header{background:#fff1dc}
 .cap{background:#fff1dc}.cap svg{background:#1f6b48;stroke:#ffe3a3}
 .cap:nth-child(2) svg{background:#5b3a9e}.cap:nth-child(3) svg{background:#a33b0b}
 footer{max-width:none;background:#3a1f14;color:#fff1dc}
+body.locked>header,body.locked>main,body.locked>footer,body.locked>#welcome,body.locked>#banniere{display:none}
+body.locked dialog::backdrop{background:#3a1f14}
+:root{--a:#c2470f;--s:#ffe3a3}
+body,button,input,select,.btn{font-family:Poppins,system-ui,Roboto,Arial,sans-serif}
+header{border-bottom:4px solid var(--a)}
+.p,[aria-pressed=true]{background:var(--a);border-color:var(--a)}
+.hero{background:linear-gradient(135deg,var(--s),#fff1dc)}
+#welcome{background:var(--s)}
+#banniere{width:92%;max-width:1150px;margin:12px auto 0;min-height:130px;border-radius:16px;background:linear-gradient(120deg,var(--a),#3a1f14) center/cover;color:#fff;display:flex;align-items:flex-end;padding:16px;font-weight:800;font-size:1.2rem;text-shadow:0 1px 6px #000}
+#list{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#filigrane{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden;opacity:.09;font-weight:600;word-spacing:40px;line-height:5;transform:rotate(-20deg) scale(1.5)}
+body.masque main{filter:blur(16px)}
 </style>
 </head>
-<body>
+<body class="locked">
 <header>
 <a class="logo" href="#top">
 <svg width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11" fill="#0b2a5b"/><circle cx="24" cy="24" r="17" stroke="#6fd9dc" stroke-width="1.5"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6" stroke="#6fd9dc" stroke-width="1.5"/><path d="M18 12c0 8 12 8 12 12s-12 4-12 12M30 12c0 8-12 8-12 12s12 4 12 12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M20 16h8M20 32h8" stroke="#6fd9dc" stroke-width="2"/></svg>
@@ -68,7 +82,12 @@ Sciences Plus</a>
 <button id="profil">Changer d’université / S’inscrire</button>
 <nav aria-label="Navigation principale"><a href="#catalogue" data-n="1">1re année</a><a href="#catalogue" data-n="2">2e année</a><a href="#catalogue" data-n="3">3e à 5e année</a><a href="#catalogue">Documents</a><a href="#accompagnement">Accompagnement</a></nav>
 </header>
-<div id="welcome" hidden><strong id="hello"></strong><a class="btn wa" id="confirm" target="_blank" rel="noopener">Confirmer sur WhatsApp (70 35 72 24)</a></div><main id="top">
+<div id="welcome" hidden><strong id="hello"></strong><a class="btn wa" id="confirm" target="_blank" rel="noopener">Confirmer sur WhatsApp (70 35 72 24)</a></div>
+
+<div id="banniere" hidden></div>
+<div id="filigrane" aria-hidden="true" hidden></div>
+
+<main id="top">
 <section class="hero">
 <div>
 <h1>La médecine, matière par matière.</h1>
@@ -111,7 +130,18 @@ Sciences Plus</a>
 <label for="niv">Niveau</label><select id="niv"><option value="1">1re année</option><option value="2">2e année</option><option value="3">3e à 5e année</option></select>
 <label for="pays">Pays</label><select id="pays" required></select>
 <label for="univ">Université</label><select id="univ" required></select>
-<div class="row"><button class="p">Enregistrer mon profil</button><button type="button" id="skip">Explorer en aperçu</button></div>
+<div class="row"><button class="p">Enregistrer mon profil</button><button type="button" id="cancel" hidden>Annuler</button></div>
+</form>
+</dialog>
+
+<dialog id="passe" aria-labelledby="pt">
+<form id="passForm">
+<h2 id="pt">Document réservé</h2>
+<label for="pid">Identifiant personnel</label><input id="pid" required autocomplete="username">
+<label for="pcode">Code d’accès</label><input id="pcode" type="password" required>
+<p id="perr" role="alert"></p>
+<div class="row"><button class="p">Déverrouiller</button><button type="button" id="pclose">Fermer</button><a class="btn wa" id="pwa" target="_blank" rel="noopener">Demander un accès</a></div>
+<p><small>Accès personnel. Ce contrôle limite l’affichage sur le site ; il ne chiffre pas les fichiers.</small></p>
 </form>
 </dialog>
 
@@ -120,12 +150,32 @@ Sciences Plus</a>
 /* ===== CONFIGURATION : modifiez cette partie ===== */
 const WHATSAPP = "22870357224";
 
-// Ajoutez vos liens : "Matière|Type": [["Titre", "https://..."]]
-// Types : Cours, TD, Annales/QCM
+// Fichiers du dossier docs/, classés d’après leur nom :
+// Pays__Niveau__Matiere__Type__Ordre__LOCKED.pdf  (Pays et LOCKED facultatifs)
+// Exemple : Togo__2__Anatomie-et-morphologie__Cours__01.pdf
+// Marqueurs de verrouillage : LOCKED, CORRIGE, PRIVE
+// PDF de plus de 25 Mo : compresser avant envoi. Envoyer les fichiers groupés pour limiter les builds.
+const DEPOT = "sciences131-max/scienceplus-";
+
 const LIENS = {
-  "Anatomie et morphologie|Cours": [["Cours, atlas des schémas et corrigés (Ls3-Ls4)", "anatomie-ls3-ls4.pdf"]],
-  "Anatomie et morphologie|Annales/QCM": [["Exercices et QCM corrigés (dans le même PDF)", "anatomie-ls3-ls4.pdf"]],
-  // "Anatomie|Cours": [["Ostéologie du membre supérieur", "https://drive.google.com/..."]],
+  "Anatomie et morphologie|Cours": [["Cours, atlas des schémas et corrigés (Ls3-Ls4)", "ANATOMIE_Ls3-Ls4.pdf"]],
+  "Anatomie et morphologie|Annales/QCM": [["Exercices et QCM corrigés", "ANATOMIE_Ls3-Ls4.pdf"]]
+};
+
+// Empreintes des accès personnels (ouvrir le site avec #codes à la fin de l’adresse pour en créer)
+const ACCES = [];
+
+// Couleur principale et couleur douce par pays
+const THEMES = {
+  "Togo":["#00664a","#ffe58a"], "Sénégal":["#0a7a3b","#fff0a6"], "Côte d’Ivoire":["#b84d00","#ffe0c2"],
+  "Bénin":["#006b54","#fdeea0"], "Burkina Faso":["#b3202a","#ffe29a"], "Niger":["#a94f00","#dff3d8"],
+  "Mali":["#1d6b2f","#fff1a8"], "Ghana":["#9e1b32","#ffe08a"], "France":["#1f3f99","#ffdede"]
+};
+
+// Photos réelles des facultés, moins de 300 Ko chacune
+const BANNIERES = {
+  "Université de Kara (FSS)": "images/fss-kara.jpg",
+  "Université de Lomé (FSS)": "images/fss-lome.jpg"
 };
 
 const MATIERES = {
@@ -136,14 +186,14 @@ const MATIERES = {
 
 const UNIVERSITES = {
   "Togo": ["Université de Lomé (FSS)","Université de Kara (FSS)"],
-  "Sénégal": ["Université Cheikh Anta Diop (UCAD)"],
-  "Côte d’Ivoire": ["Université Félix-Houphouët-Boigny"],
-  "Bénin": ["Université d’Abomey-Calavi (UAC)"],
-  "Burkina Faso": ["Université Joseph Ki-Zerbo"],
-  "Niger": ["Université Abdou Moumouni"],
+  "Sénégal": ["Université Cheikh Anta Diop (UCAD)","Université Gaston Berger (Saint-Louis)","Université Iba Der Thiam (Thiès)","Université Assane Seck (Ziguinchor)"],
+  "Côte d’Ivoire": ["Université Félix-Houphouët-Boigny","Université Alassane Ouattara (Bouaké)"],
+  "Bénin": ["Université d’Abomey-Calavi (UAC)","Université de Parakou"],
+  "Burkina Faso": ["Université Joseph Ki-Zerbo","Université Nazi Boni (Bobo-Dioulasso)","Université Lédéa Bernard Ouédraogo (Ouahigouya)"],
+  "Niger": ["Université Abdou Moumouni","Université André Salifou (Zinder)","Université Dan Dicko Dankoulodo (Maradi)"],
   "Mali": ["Université de Bamako / USTTB"],
-  "Ghana": ["University of Ghana"],
-  "France": ["Université Paris Cité","Sorbonne Université","Université Paris-Saclay","Université Claude Bernard Lyon 1","Université de Bordeaux","Université de Strasbourg","Aix-Marseille Université"]
+  "Ghana": ["University of Ghana","Kwame Nkrumah University of Science and Technology (KNUST)","University of Cape Coast (UCC)","University for Development Studies (UDS)","University of Health and Allied Sciences (UHAS)"],
+  "France": ["Université Paris Cité","Sorbonne Université","Université Paris-Saclay","Université Paris-Est Créteil","Université Sorbonne Paris Nord","Université de Versailles Saint-Quentin","Aix-Marseille Université","Université de Picardie Jules Verne (Amiens)","Université d’Angers","Université des Antilles","Université Marie et Louis Pasteur (Besançon)","Université de Bordeaux","Université de Bretagne Occidentale (Brest)","Université de Caen Normandie","Université Clermont Auvergne","Université Bourgogne Europe (Dijon)","Université Grenoble Alpes","Université de Lille","Université de Limoges","Université Claude Bernard Lyon 1","Université Jean Monnet (Saint-Étienne)","Université de Montpellier","Université de Lorraine","Nantes Université","Université Côte d’Azur","Université d’Orléans","Université de Poitiers","Université de Reims Champagne-Ardenne","Université de Rennes","Université de Rouen Normandie","Université de Strasbourg","Université de Toulouse","Université de Tours","Université de La Réunion"]
 };
 
 // Ajoutez l’adresse de la vidéo (YouTube, Drive…) entre les guillemets
@@ -158,7 +208,8 @@ const PHOTOS_CAPSULES = [
   "https://images.unsplash.com/photo-1778612506418-d33b3ad1f03b?fm=jpg&q=70&w=800&auto=format&fit=crop",
   "https://images.unsplash.com/photo-1682706841281-f723c5bfcd83?fm=jpg&q=70&w=800&auto=format&fit=crop",
   "https://images.unsplash.com/photo-1633167606207-d840b5070fc2?fm=jpg&q=70&w=800&auto=format&fit=crop"
-];/* ===== FIN DE LA CONFIGURATION ===== */
+];
+/* ===== FIN DE LA CONFIGURATION ===== */
 
 const $ = s => document.querySelector(s);
 const wa = t => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
@@ -184,6 +235,50 @@ async function copier(url){
   catch(e){ $("#msg").textContent = "Copie impossible. Voici le lien : " + url; }
 }
 
+let pays = "", etab = "", AUTO = [], acces = "";
+const TYPES = {cours:"Cours", td:"TD", annales:"Annales/QCM", qcm:"Annales/QCM", annalesqcm:"Annales/QCM", corrige:"Cours"};
+const cle = s => norm(s).replace(/[^a-z0-9]/g, "");
+
+function lire(nom){
+  const p = nom.replace(/\.[^.]+$/, "").split("__");
+  const verrou = p.some(x => /^(locked|corrige|prive)$/.test(cle(x)));
+  const i = p.findIndex(x => /^[1-5]$/.test(x));
+  if(i < 0 || !p[i+1]) return null;
+  const n = Math.min(Number(p[i]), 3);
+  const connue = MATIERES[n].find(m => cle(m) === cle(p[i+1]));
+  const matiere = connue || p[i+1].replace(/-/g, " ");
+  if(!connue) MATIERES[n].push(matiere);
+  return {n, matiere, verrou, pays: i > 0 ? cle(p[0]) : "",
+    type: TYPES[cle(p[i+2] || "")] || "Cours", ordre: Number(p[i+3]) || 99,
+    titre: (p[i+2] || "Cours") + (p[i+3] && Number(p[i+3]) ? " " + Number(p[i+3]) : ""),
+    url: "docs/" + encodeURIComponent(nom)};
+}
+async function charger(){
+  let noms = [];
+  try{
+    const c = JSON.parse(sessionStorage.getItem("docs") || "null");
+    if(c && Date.now() - c.t < 600000) noms = c.noms;
+    else{
+      const r = await fetch("https://api.github.com/repos/" + DEPOT + "/contents/docs");
+      if(r.ok){
+        noms = (await r.json()).filter(f => f.type === "file").map(f => f.name);
+        sessionStorage.setItem("docs", JSON.stringify({t:Date.now(), noms}));
+      }
+    }
+  }catch(e){}
+  AUTO = noms.map(lire).filter(Boolean).sort((a,b) => a.ordre - b.ordre || a.url.localeCompare(b.url));
+  afficher();
+}
+
+async function empreinte(id, code){
+  const o = new TextEncoder().encode(id.trim().toLowerCase() + "|" + code.trim());
+  return [...new Uint8Array(await crypto.subtle.digest("SHA-256", o))].map(x => x.toString(16).padStart(2,"0")).join("");
+}
+function filigrane(){
+  $("#filigrane").textContent = (acces + "  ").repeat(150);
+  $("#filigrane").hidden = !acces;
+}
+
 function afficher(){
   $("#levels").replaceChildren(...[1,2,3].map(n => bouton(NOMS[n], () => choisir(n), n === niveau)));
   $("#types").replaceChildren(...["Tous","Cours","TD","Annales/QCM"].map(t => bouton(t, () => { type = t; afficher(); }, t === type)));
@@ -193,27 +288,31 @@ function afficher(){
   MATIERES[niveau].forEach(m => {
     const d = el("details"); d.append(el("summary", m));
     let n = 0;
-    ["Cours","TD","Annales/QCM"].filter(t => type === "Tous" || t === type).forEach(t => {
-      (LIENS[m + "|" + t] || [[t === "TD" ? "Fiches de TD" : t, ""]]).forEach(([titre, url]) => {
-        if(!norm(m + " " + titre + " " + t).includes(q)) return;
-        n++;
-        const doc = el("div", "", "doc"), row = el("div", "", "row");
-        doc.append(el("strong", titre), el("div", t + (url ? ", disponible" : ", bientôt disponible")), row);
-        if(url){
-          const a = el("a","Ouvrir le document","btn p");
-          a.href = url; a.target = "_blank"; a.rel = "noopener";
-          row.append(a, bouton("Copier le lien", () => copier(a.href)));
-        }
-        const s = el("a","Signaler un document","btn");
-        s.href = wa("Bonjour, je signale un document : " + m + ", " + titre + " (" + NOMS[niveau] + ").");
-        s.target = "_blank"; s.rel = "noopener";
-        row.append(s); d.append(doc);
-      });
+    const docs = [];
+    ["Cours","TD","Annales/QCM"].forEach(t => (LIENS[m + "|" + t] || []).forEach(([titre, url]) => docs.push({titre, url, type:t})));
+    AUTO.filter(x => x.n === niveau && x.matiere === m && (!x.pays || x.pays === cle(pays))).forEach(x => docs.push(x));
+    docs.filter(x => (type === "Tous" || x.type === type) && norm(m + " " + x.titre + " " + x.type).includes(q)).forEach(x => {
+      n++;
+      const ferme = x.verrou && !acces;
+      const doc = el("div", "", "doc"), row = el("div", "", "row");
+      doc.append(el("strong", x.titre), el("div", x.type + (x.verrou ? ", accès réservé" : "")), row);
+      if(ferme){
+        row.append(bouton("Déverrouiller", () => { $("#pwa").href = wa("Bonjour Sciences Plus, je demande un accès à : " + m + ", " + x.titre + "."); $("#perr").textContent = ""; $("#passe").showModal(); }));
+      } else {
+        const a = el("a","Ouvrir le document","btn p");
+        a.href = x.url; a.target = "_blank"; a.rel = "noopener";
+        row.append(a, bouton("Copier le lien", () => copier(a.href)));
+      }
+      const s = el("a","Signaler un document","btn");
+      s.href = wa("Bonjour, je signale un document : " + m + ", " + x.titre + " (" + NOMS[niveau] + ").");
+      s.target = "_blank"; s.rel = "noopener";
+      row.append(s); d.append(doc);
     });
-    if(n){ d.open = q !== ""; list.append(d); }
+    if(!n && type === "Tous" && norm(m).includes(q)) d.append(el("p","Aucun document publié pour cette matière."));
+    if(n || d.children.length > 1){ d.open = q !== "" && n > 0; list.append(d); }
   });
   if(!list.children.length) list.append(el("p","Aucun résultat. Essayez un autre mot-clé ou changez d’année."));
-  if(niveau === 3) list.prepend(el("p","Extension 3e à 5e année : en préparation. L’architecture est prête à accueillir les matières."));
+  if(niveau === 3) list.prepend(el("p","Les ressources de 3e à 5e année sont publiées progressivement."));
 }
 function choisir(n){
   niveau = n; afficher();
@@ -225,7 +324,6 @@ CAPSULES.forEach(([titre, url, dessin]) => {
   c.innerHTML = '<svg viewBox="0 0 320 180" fill="none" stroke="#8ce6e8" stroke-width="3" aria-hidden="true">' + dessin + '</svg>';
   c.append(el("h3", titre));
   if(url){ const a = el("a","Voir la capsule","btn"); a.href = url; a.target = "_blank"; a.rel = "noopener"; c.append(a); }
-  else c.append(el("p","Schéma d’aperçu. Vidéo bientôt disponible."));
   $("#caps").append(c);
 });
 
@@ -255,6 +353,15 @@ $("#pays").append(new Option("Choisir un pays",""), ...Object.keys(UNIVERSITES).
 $("#pays").onchange = villes; villes();
 
 function bienvenue(p){
+  pays = p.pays; etab = p.univ;
+  const [a, b] = THEMES[pays] || ["#c2470f","#ffe3a3"];
+  document.documentElement.style.setProperty("--a", a);
+  document.documentElement.style.setProperty("--s", b);
+  const ban = $("#banniere"), src = BANNIERES[etab];
+  ban.hidden = false; ban.textContent = etab; ban.style.backgroundImage = "";
+  if(src){ const img = new Image(); img.onload = () => { if(etab === p.univ) ban.style.backgroundImage = 'url("' + src + '")'; }; img.src = src; }
+  document.body.classList.remove("locked");
+  $("#cancel").hidden = false;
   niveau = Number(p.niv) || 1;
   const univ = p.univ.replace(" (FSS)","");
   $("#hello").textContent = "Bienvenue" + (p.nom ? " " + p.nom : "") + " — " + univ + " · " + NOMS[niveau];
@@ -269,7 +376,11 @@ $("#form").onsubmit = e => {
   bienvenue(p); $("#modal").close();
 };
 $("#profil").onclick = () => $("#modal").showModal();
-$("#skip").onclick = () => $("#modal").close();
+$("#cancel").onclick = () => $("#modal").close();
+// Tant que le profil n’est pas validé, le site reste fermé
+const bloque = () => document.body.classList.contains("locked");
+$("#modal").addEventListener("cancel", e => { if(bloque()) e.preventDefault(); });
+$("#modal").addEventListener("close", () => { if(bloque()) $("#modal").showModal(); });
 $("#q").oninput = afficher;
 document.querySelectorAll("[data-n]").forEach(x => x.addEventListener("click", () => choisir(Number(x.dataset.n))));
 $("#promoWa").href = wa("Bonjour Sciences Plus, je souhaite des informations sur l’accompagnement et les cours.");
@@ -277,10 +388,30 @@ $("#promoWa").href = wa("Bonjour Sciences Plus, je souhaite des informations sur
 afficher();
 let profil = null;
 try{ profil = JSON.parse(localStorage.getItem("sciencesPlus")); }catch(err){}
-if(profil && profil.univ){
+if(profil && (UNIVERSITES[profil.pays] || []).includes(profil.univ)){
   $("#nom").value = profil.nom; $("#niv").value = profil.niv; $("#pays").value = profil.pays;
   villes(); $("#univ").value = profil.univ; bienvenue(profil);
 } else $("#modal").showModal();
+
+$("#passForm").onsubmit = async e => {
+  e.preventDefault();
+  const id = $("#pid").value.trim();
+  if(!ACCES.includes(await empreinte(id, $("#pcode").value))){ $("#perr").textContent = "Identifiant ou code incorrect."; return; }
+  acces = id;
+  try{ sessionStorage.setItem("acces", id); }catch(err){}
+  $("#passe").close(); filigrane(); afficher();
+};
+$("#pclose").onclick = () => $("#passe").close();
+try{ acces = sessionStorage.getItem("acces") || ""; }catch(err){}
+filigrane(); charger();
+
+["contextmenu","selectstart","dragstart"].forEach(t => $("#list").addEventListener(t, e => e.preventDefault()));
+document.addEventListener("visibilitychange", () => document.body.classList.toggle("masque", document.hidden));
+
+if(location.hash === "#codes"){
+  const id = prompt("Identifiant de la personne"), code = id && prompt("Code à lui attribuer");
+  if(code) empreinte(id, code).then(h => prompt("Empreinte à ajouter dans ACCES", h));
+}
 
 // Sans GSAP (CDN bloqué), tout le contenu reste visible
 if(window.gsap && window.IntersectionObserver && !matchMedia("(prefers-reduced-motion: reduce)").matches){
